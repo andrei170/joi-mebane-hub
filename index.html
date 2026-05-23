@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AG Consulting × Joi Mebane | The Beauty CEO Mastermind</title>
+<style>
+  :root {
+    --black: #000000;
+    --surface: #0A0A0F;
+    --surface-2: #101018;
+    --gold-1: #D4A84B;
+    --gold-2: #B8922E;
+    --gold-flat: #C9973A;
+    --white: #FFFFFF;
+    --grey: #9A9AA5;
+    --grey-soft: #C4C4CE;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.65;
+    overflow-x: hidden;
+    font-weight: 400;
+  }
+  .gold-text {
+    background: linear-gradient(120deg, var(--gold-1), var(--gold-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--gold-flat);
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  .section { padding: 70px 0; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 980px; margin: 0 auto; padding: 16px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: 0.5px; }
+  .logo .ag { font-weight: 800; }
+  .logo .co { font-weight: 800; color: var(--white); font-size: 13px; letter-spacing: 3px; margin-left: 6px; vertical-align: middle; }
+  .nav-cta {
+    font-size: 13px; font-weight: 700; text-decoration: none;
+    color: var(--black);
+    background: linear-gradient(120deg, var(--gold-1), var(--gold-2));
+    padding: 9px 18px; border-radius: 100px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,151,58,0.35); }
+
+  /* HERO */
+  .hero {
+    text-align: center; padding: 90px 0 60px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,151,58,0.10), transparent 60%),
+      var(--black);
+  }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-flat);
+    border: 1px solid var(--border-strong);
+    padding: 7px 16px; border-radius: 100px; margin-bottom: 28px;
+    background: rgba(201,151,58,0.06);
+  }
+  .hero h1 { font-size: clamp(30px, 6vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; }
+  .brand-row {
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+    margin: 30px 0 22px; flex-wrap: wrap;
+  }
+  .brand-row .bm { font-weight: 800; font-size: clamp(22px,5vw,34px); letter-spacing: 0.5px; }
+  .brand-row .x { color: var(--grey); font-size: 22px; font-weight: 300; }
+  .brand-row .co-sub { font-size: 12px; letter-spacing: 3px; color: var(--white); display:block; font-weight:700; margin-top:2px;}
+  .hero p.sub { color: var(--grey-soft); font-size: 17px; max-width: 620px; margin: 0 auto; }
+
+  /* STATS */
+  .stats {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    max-width: 980px; margin: 0 auto;
+  }
+  .stat { text-align: center; padding: 38px 14px; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat .num { font-size: clamp(30px,6vw,44px); font-weight: 800; }
+  .stat .lbl { font-size: 13px; color: var(--grey); letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; }
+
+  /* SECTION HEADERS */
+  .sec-head { text-align: center; margin-bottom: 46px; }
+  .sec-head .kicker { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-flat); }
+  .sec-head h2 { font-size: clamp(26px,5vw,38px); font-weight: 800; margin-top: 12px; letter-spacing: -0.5px; }
+
+  /* GLASS CARD */
+  .glass {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+  }
+
+  /* ACCORDION */
+  .acc { margin-bottom: 16px; overflow: hidden; }
+  .acc-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 26px; cursor: pointer; gap: 18px;
+    transition: background .2s ease;
+  }
+  .acc-head:hover { background: rgba(255,255,255,0.02); }
+  .acc-head .left { display: flex; align-items: center; gap: 18px; }
+  .acc-num {
+    flex-shrink: 0;
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; color: var(--black);
+    background: linear-gradient(120deg, var(--gold-1), var(--gold-2));
+  }
+  .acc-title { font-size: clamp(16px,3vw,20px); font-weight: 800; letter-spacing: -0.2px; }
+  .acc-toggle {
+    flex-shrink: 0; width: 28px; height: 28px; position: relative;
+    transition: transform .3s ease;
+  }
+  .acc-toggle::before, .acc-toggle::after {
+    content: ''; position: absolute; background: var(--gold-flat);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+  }
+  .acc-toggle::before { width: 14px; height: 2px; }
+  .acc-toggle::after { width: 2px; height: 14px; transition: opacity .3s ease; }
+  .acc.open .acc-toggle::after { opacity: 0; }
+  .acc.open .acc-toggle { transform: rotate(180deg); }
+  .acc-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height .45s cubic-bezier(.4,0,.2,1);
+  }
+  .acc-body-inner { padding: 4px 26px 28px; color: var(--grey-soft); font-size: 15.5px; }
+  .acc-body-inner p { margin-bottom: 14px; }
+  .acc-body-inner strong { color: var(--white); font-weight: 700; }
+
+  /* SUB-BLOCKS inside accordions */
+  .block {
+    border-left: 2px solid rgba(201,151,58,0.4);
+    padding: 4px 0 4px 18px; margin: 18px 0;
+  }
+  .block .tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gold-flat); display: block; margin-bottom: 6px;
+  }
+  .block .h { color: var(--white); font-weight: 700; font-size: 16px; display: block; margin-bottom: 6px; }
+  .cta-line { color: var(--gold-flat); font-weight: 700; font-style: italic; }
+
+  .pillars { display: grid; gap: 12px; margin: 18px 0; }
+  .pillar { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .pillar .pn { color: var(--gold-flat); font-weight: 800; font-size: 13px; letter-spacing: 1px; }
+  .pillar .pt { color: var(--white); font-weight: 700; display: block; margin-top: 4px; }
+
+  .gaps li, .beats li { margin: 10px 0; }
+  .gaps, .beats { padding-left: 0; list-style: none; }
+  .gaps li::before, .beats li::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold-flat); margin-right: 12px; vertical-align: middle; }
+
+  .inline-btn {
+    display: inline-block; margin-top: 14px;
+    text-decoration: none; font-weight: 700; font-size: 14px;
+    color: var(--black);
+    background: linear-gradient(120deg, var(--gold-1), var(--gold-2));
+    padding: 12px 26px; border-radius: 100px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .inline-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,151,58,0.4); }
+
+  /* PROCESS */
+  .steps { display: grid; gap: 16px; }
+  @media(min-width: 760px){ .steps { grid-template-columns: repeat(2,1fr); } }
+  .step { padding: 28px 24px; }
+  .step .sn {
+    font-size: 13px; font-weight: 800; letter-spacing: 1px;
+    color: var(--gold-flat); display: block; margin-bottom: 10px;
+  }
+  .step h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .step p { color: var(--grey-soft); font-size: 15px; }
+
+  /* FINAL CTA */
+  .final {
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 100%, rgba(201,151,58,0.12), transparent 60%),
+      var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .final h2 { font-size: clamp(28px,5.5vw,44px); font-weight: 800; letter-spacing: -0.5px; }
+  .final p { color: var(--grey-soft); font-size: 17px; max-width: 560px; margin: 20px auto 34px; }
+  .big-btn {
+    display: inline-block; text-decoration: none; font-weight: 800; font-size: 17px;
+    color: var(--black);
+    background: linear-gradient(120deg, var(--gold-1), var(--gold-2));
+    padding: 18px 44px; border-radius: 100px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .big-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(201,151,58,0.45); }
+
+  footer { text-align: center; padding: 40px 0 50px; color: var(--grey); font-size: 13px; }
+  footer .logo { display: inline-block; margin-bottom: 10px; font-size: 17px; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span class="ag gold-text">AG</span><span class="co">CONSULTING</span></div>
+    <a class="nav-cta" href="https://calendly.com/ag-copy/call-with-andrei">Book a Call</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Built Exclusively For Joi Mebane</span>
+    <div class="brand-row">
+      <span class="bm"><span class="gold-text">AG</span> <span class="co-sub">CONSULTING</span></span>
+      <span class="x">×</span>
+      <span class="bm gold-text">JOI MEBANE</span>
+    </div>
+    <h1>The Beauty CEO Mastermind</h1>
+    <p class="sub">A complete high-ticket offer and marketing package created specifically for your business.</p>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat reveal">
+      <div class="num"><span class="counter gold-text" data-target="6" data-suffix="+">0</span></div>
+      <div class="lbl">Hours of Research</div>
+    </div>
+    <div class="stat reveal">
+      <div class="num"><span class="counter gold-text" data-target="7">0</span></div>
+      <div class="lbl">Custom Deliverables</div>
+    </div>
+    <div class="stat reveal">
+      <div class="num"><span class="counter gold-text" data-target="2">0</span></div>
+      <div class="lbl">Live Pages</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The Package</span>
+      <h2>Everything We Built For You</h2>
+    </div>
+
+    <!-- 1 RESEARCH -->
+    <div class="glass acc reveal">
+      <div class="acc-head">
+        <div class="left">
+          <div class="acc-num">1</div>
+          <div class="acc-title">Research Snapshot</div>
+        </div>
+        <div class="acc-toggle"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <p><strong>Core finding:</strong> You have elite authority. 22 years in the chair, 4,000+ students trained, a 20,000+ pro community, NBC and Fox press, and an Atlanta Fashion Week partnership. You sit on 41K followers on Instagram. The problem is not credibility. It is packaging.</p>
+          <p>Your premium business mentorship is buried behind a product store and a Teachable link. There is no clearly positioned high-ticket coaching program for beauty pros who want to scale into a six-figure studio, build a team, and become educators. No VSL. No application. No nurture routing your audience into it.</p>
+          <p>Three gaps we found:</p>
+          <ul class="gaps">
+            <li>The high-ticket tier is hidden behind a Shopify store instead of leading the brand.</li>
+            <li>No dedicated funnel, VSL, or application to qualify and convert serious buyers.</li>
+            <li>No nurture sequence pulling the 20K community up the ladder toward the premium offer.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 OFFER -->
+    <div class="glass acc reveal">
+      <div class="acc-head">
+        <div class="left">
+          <div class="acc-num">2</div>
+          <div class="acc-title">The High-Ticket Offer: The Beauty CEO Mastermind</div>
+        </div>
+        <div class="acc-toggle"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <p>A 6 to 12 month group coaching program for brow, PMU, and beauty pros and small-studio owners who are booked but capped.</p>
+          <p><strong>The promise:</strong> go from booked-and-busy artist to beauty CEO. Premium prices, a team that runs the chairs, and your own teaching or product line.</p>
+          <p><strong>The mechanism: The Beauty CEO System.</strong> Packaged from your own 22-year path:</p>
+          <div class="pillars">
+            <div class="pillar"><span class="pn">PHASE 1</span><span class="pt">Master the Craft and Premium Pricing</span></div>
+            <div class="pillar"><span class="pn">PHASE 2</span><span class="pt">Build the Studio and Team</span></div>
+            <div class="pillar"><span class="pn">PHASE 3</span><span class="pt">Become the Educator</span></div>
+          </div>
+          <p><strong>The stack:</strong> months of coaching, the full system curriculum, a community of scaling pros, your courses bundled in, and done-for-you templates. Application-based and premium.</p>
+          <p>This is the program your "Start Your Beauty Biz" should grow into, lifted out from behind the store and put front and center.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 ANGLES -->
+    <div class="glass acc reveal">
+      <div class="acc-head">
+        <div class="left">
+          <div class="acc-num">3</div>
+          <div class="acc-title">Campaign Angles</div>
+        </div>
+        <div class="acc-toggle"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <div class="block">
+            <span class="tag">Angle 1</span>
+            <span class="h">Booked But Not Rich</span>
+            <p>"You're fully booked and still undercharging. That's a pricing and positioning problem, not a talent problem."</p>
+          </div>
+          <div class="block">
+            <span class="tag">Angle 2</span>
+            <span class="h">From Artist to Beauty CEO</span>
+            <p>"There's a ceiling on what one chair can earn. The pros who break it stop being the only artist."</p>
+          </div>
+          <div class="block">
+            <span class="tag">Angle 3</span>
+            <span class="h">Become the Educator</span>
+            <p>"The biggest money in beauty isn't the service. It's teaching the service."</p>
+          </div>
+          <div class="block">
+            <span class="tag">Angle 4</span>
+            <span class="h">Charge Like a Luxury Brand</span>
+            <p>"Stop competing on price. Start charging what your work is worth."</p>
+          </div>
+          <div class="block">
+            <span class="tag">Angle 5</span>
+            <span class="h">22 Years, 4,000 Students</span>
+            <p>"I've trained over 4,000 beauty pros. Here's what separates the ones who build an empire."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 AD SCRIPTS -->
+    <div class="glass acc reveal">
+      <div class="acc-head">
+        <div class="left">
+          <div class="acc-num">4</div>
+          <div class="acc-title">Ad Script Concepts</div>
+        </div>
+        <div class="acc-toggle"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <div class="block">
+            <span class="tag">Direct Response</span>
+            <p><strong>Hook:</strong> "If you're a beauty pro who is fully booked and still not making real money, this is for you."</p>
+            <p>You learned to do the work. Nobody taught you how to price it, build a team around it, or turn it into a business that runs without you in every chair. That gap is exactly what keeps talented artists broke.</p>
+            <p class="cta-line">Apply for the Beauty CEO Mastermind.</p>
+          </div>
+          <div class="block">
+            <span class="tag">Proof-Led</span>
+            <p><strong>Hook:</strong> "I've trained over 4,000 beauty pros. The ones who build an empire all do the same three things."</p>
+            <p>They charge premium and stop apologizing for it. They build a team so the studio earns while they sleep. Then they teach what they know and add a whole new income stream. I packaged all three into one program.</p>
+            <p class="cta-line">Watch how it works, then apply.</p>
+          </div>
+          <div class="block">
+            <span class="tag">Value-First</span>
+            <p><strong>Hook:</strong> "The biggest money in beauty isn't doing the service. It's teaching it. Here's why."</p>
+            <p>One artist has one set of hands and a fixed number of hours. An educator gets paid by every student, on repeat, without ever touching a client. After 22 years I know which path actually builds wealth.</p>
+            <p class="cta-line">Learn the full model inside the Mastermind.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 LANDING PAGE -->
+    <div class="glass acc reveal">
+      <div class="acc-head">
+        <div class="left">
+          <div class="acc-num">5</div>
+          <div class="acc-title">Landing Page Preview</div>
+        </div>
+        <div class="acc-toggle"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <p>We built a full Beauty CEO Mastermind sales page in your luxury brand. It carries the offer, the mechanism, the proof, and the application flow end to end, designed to look like the premium program it is.</p>
+          <p>This is a real, live page you can click through right now.</p>
+          <a class="inline-btn" href="https://andrei170.github.io/joi-mebane-landing/" target="_blank" rel="noopener">View the live sales page</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 VSL -->
+    <div class="glass acc reveal">
+      <div class="acc-head">
+        <div class="left">
+          <div class="acc-num">6</div>
+          <div class="acc-title">VSL Outline</div>
+        </div>
+        <div class="acc-toggle"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <p>A six-beat video sales letter structure built to qualify and convert:</p>
+          <ul class="beats">
+            <li><strong>Hook:</strong> You're booked but not making the money you should. It's a business problem, not a talent problem.</li>
+            <li><strong>Problem:</strong> Booked but capped, undercharging, and stuck as the only artist with no team.</li>
+            <li><strong>Mechanism:</strong> The three systems: master pricing, build the team, become the educator.</li>
+            <li><strong>Credibility:</strong> 22 years, 4,000+ students trained, national press.</li>
+            <li><strong>Offer:</strong> The full Beauty CEO Mastermind stack.</li>
+            <li><strong>CTA:</strong> Application-only. Serious pros apply to get in.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" style="background: var(--surface-2);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">How It Works</span>
+      <h2>The Build, Done For You</h2>
+    </div>
+    <div class="steps">
+      <div class="glass step reveal">
+        <span class="sn">STEP 01</span>
+        <h3>Build the offer</h3>
+        <p>We build the high-ticket offer and lift it out from behind your store so it leads the brand instead of hiding behind a product link.</p>
+      </div>
+      <div class="glass step reveal">
+        <span class="sn">STEP 02</span>
+        <h3>Build the tech</h3>
+        <p>We build and connect the machine: VSL, application, and the email and SMS that route prospects through it automatically.</p>
+      </div>
+      <div class="glass step reveal">
+        <span class="sn">STEP 03</span>
+        <h3>Drive the audience</h3>
+        <p>We drive your audience and your 20K community into the funnel so the right people see the offer and apply.</p>
+      </div>
+      <div class="glass step reveal">
+        <span class="sn">STEP 04</span>
+        <h3>You coach, we run it</h3>
+        <p>You stay in your zone and coach. We run the machine behind it. Done-for-you, one operator, no agency bloat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section final">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Ready to build this for real?</h2>
+      <p>Everything above was built specifically for you, Joi. Imagine what we'd do with full access to your audience.</p>
+      <a class="big-btn" href="https://calendly.com/ag-copy/call-with-andrei">Book a call with Andrei</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><span class="ag gold-text">AG</span><span class="co">CONSULTING</span></div>
+  <div>High-ticket offers and marketing machines, done for you.</div>
+</footer>
+
+<script>
+  // Accordion
+  document.querySelectorAll('.acc-head').forEach(function(head){
+    head.addEventListener('click', function(){
+      var acc = head.parentElement;
+      var body = acc.querySelector('.acc-body');
+      var open = acc.classList.contains('open');
+      if(open){
+        body.style.maxHeight = null;
+        acc.classList.remove('open');
+      } else {
+        acc.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Reveal on scroll
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function(el){ revealObs.observe(el); });
+
+  // Count-up
+  function runCount(el){
+    var target = parseFloat(el.getAttribute('data-target'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var dur = 1300, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start)/dur, 1);
+      var val = Math.floor(p * target);
+      el.textContent = val + (p >= 1 ? suffix : '');
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  var countObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ runCount(e.target); countObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(function(el){ countObs.observe(el); });
+</script>
+
+</body>
+</html>
